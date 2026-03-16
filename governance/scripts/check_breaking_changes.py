@@ -28,8 +28,9 @@ def check_breaking_changes(old_path, new_path):
     old_dp = old_contract.get("data_product", {})
     new_dp = new_contract.get("data_product", {})
 
-    old_name = old_dp.get("name", old_path)
-    new_name = new_dp.get("name", new_path)
+    old_name    = old_dp.get("name", old_path)
+    old_version = old_dp.get("version", "unknown")
+    new_version = new_dp.get("version", "unknown")
 
     old_cols = extract_columns(old_contract)
     new_cols = extract_columns(new_contract)
@@ -80,11 +81,29 @@ def check_breaking_changes(old_path, new_path):
         if old_col.get("description") != new_col.get("description"):
             non_breaking.append(f"Column '{col_name}' description updated")
 
-    # 4. Print report
+    # 4. Validate semver bump consistency
+    semver_warnings = []
+    try:
+        old_parts = [int(x) for x in old_version.split(".")]
+        new_parts = [int(x) for x in new_version.split(".")]
+        if breaking and new_parts[0] == old_parts[0]:
+            semver_warnings.append(
+                f"Breaking changes detected but MAJOR version not bumped "
+                f"({old_version} → {new_version}). Expected {old_parts[0]+1}.0.0"
+            )
+        elif not breaking and len(non_breaking) > 0 and new_parts[1] == old_parts[1] and new_parts[0] == old_parts[0]:
+            semver_warnings.append(
+                f"New columns added but MINOR version not bumped "
+                f"({old_version} → {new_version}). Expected {old_parts[0]}.{old_parts[1]+1}.0"
+            )
+    except (ValueError, AttributeError):
+        semver_warnings.append(f"Cannot parse versions: '{old_version}' → '{new_version}'")
+
+    # 5. Print report
     print(f"\n{'='*55}")
     print(f"  Breaking Change Report")
-    print(f"  Old: {old_name}")
-    print(f"  New: {new_name}")
+    print(f"  Contract : {old_name}")
+    print(f"  Versions : {old_version} → {new_version}")
     print(f"{'='*55}")
 
     if breaking:
@@ -98,6 +117,11 @@ def check_breaking_changes(old_path, new_path):
         print(f"\n  [NON-BREAKING CHANGES] — safe to deploy:")
         for msg in non_breaking:
             print(f"    + {msg}")
+
+    if semver_warnings:
+        print("\n  [SEMVER WARNINGS]:")
+        for msg in semver_warnings:
+            print(f"    ! {msg}")
 
     total = len(breaking) + len(non_breaking)
     print(f"\n  {total} change(s): {len(breaking)} breaking, {len(non_breaking)} non-breaking\n")

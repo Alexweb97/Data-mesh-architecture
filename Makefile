@@ -1,7 +1,7 @@
 include .env
 export
 
-.PHONY: up down seed run test all security audit validate diff-contract quality docs healthcheck
+.PHONY: up down seed run test all security audit validate validate-registry diff-contract quality slo docs healthcheck
 
 up:
 	docker compose up -d
@@ -39,6 +39,9 @@ validate:
 	python governance/scripts/validate_contract.py domains/transactions/data_product/contract.yml
 	python governance/scripts/validate_contract.py domains/risk/data_product/contract.yml
 
+validate-registry:
+	python governance/scripts/validate_registry.py
+
 diff-contract:
 	@if [ -z "$(OLD)" ] || [ -z "$(NEW)" ]; then \
 		echo "Usage: make diff-contract OLD=<old.yml> NEW=<new.yml>"; \
@@ -48,6 +51,9 @@ diff-contract:
 
 quality:
 	python governance/scripts/quality_check.py
+
+slo:
+	python governance/scripts/slo_monitor.py
 
 docs:
 	dbt docs generate --project-dir domains/customers/dbt_project --profiles-dir .

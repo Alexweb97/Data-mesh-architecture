@@ -1,8 +1,21 @@
 data_product:
   name: transaction-directory
+  version: "1.1.0"
   domain: transactions
   owner: team-transaction
   description: "Immutable ledger of all financial transactions processed in the platform"
+
+  changelog:
+    - version: "1.1.0"
+      date: "2026-03-16"
+      type: minor
+      changes:
+        - "Ajout colonne account_id (foreign key vers dim_accounts)"
+    - version: "1.0.0"
+      date: "2026-03-16"
+      type: initial
+      changes:
+        - "Version initiale du contrat"
 
   output_port:
     table: fct_transactions
@@ -11,6 +24,11 @@ data_product:
         type: uuid
         nullable: false
         description: "Unique transaction identifier"
+      - name: account_id
+        type: uuid
+        nullable: false
+        description: "Foreign key to dim_accounts"
+        references: accounts.dim_accounts.account_id
       - name: customer_id
         type: uuid
         nullable: false
@@ -39,6 +57,7 @@ data_product:
     update_time: "05:00 UTC"
     completeness:
       - transaction_id
+      - account_id
       - customer_id
       - amount
       - currency

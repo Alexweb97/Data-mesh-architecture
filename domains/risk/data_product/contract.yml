@@ -1,8 +1,16 @@
 data_product:
   name: risk_directory
+  version: "1.0.0"
   domain: risk
   owner: team-risk
   description: "Risk scores computed per customer to assess creditworthiness and fraud exposure"
+
+  changelog:
+    - version: "1.0.0"
+      date: "2026-03-16"
+      type: initial
+      changes:
+        - "Version initiale du contrat"
 
   output_port:
     table: fct_risk_scores

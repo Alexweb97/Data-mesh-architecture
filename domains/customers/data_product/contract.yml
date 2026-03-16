@@ -1,8 +1,16 @@
 data_product:
   name: customer-directory
+  version: "1.0.0"
   domain: customers
   owner: team-users
   description: "Enriched customer directory with profiling data"
+
+  changelog:
+    - version: "1.0.0"
+      date: "2026-03-16"
+      type: initial
+      changes:
+        - "Version initiale du contrat"
 
   output_port:
     table: dim_customers

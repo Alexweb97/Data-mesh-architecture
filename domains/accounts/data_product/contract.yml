@@ -1,8 +1,16 @@
 data_product:
   name: accounts-directory
+  version: "1.0.0"
   domain: accounts
   owner: team-finance
   description: "Financial accounts owned by customers, including balance and status"
+
+  changelog:
+    - version: "1.0.0"
+      date: "2026-03-16"
+      type: initial
+      changes:
+        - "Version initiale du contrat"
 
   output_port:
     table: dim_accounts
