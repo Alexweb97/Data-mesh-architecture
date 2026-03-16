@@ -1,0 +1,51 @@
+data_product:
+  name: transaction-directory
+  domain: transactions
+  owner: team-transaction
+  description: "Immutable ledger of all financial transactions processed in the platform"
+
+  output_port:
+    table: fct_transactions
+    schema:
+      - name: transaction_id
+        type: uuid
+        nullable: false
+        description: "Unique transaction identifier"
+      - name: customer_id
+        type: uuid
+        nullable: false
+        description: "Foreign key to dim_customers"
+        references: customers.dim_customers.customer_id
+      - name: amount
+        type: decimal
+        nullable: false
+        description: "Amount transaction"
+      - name: currency
+        type: string
+        nullable: false
+        description: "Currency transaction"
+      - name: transaction_type
+        type: string
+        nullable: false
+        description: "transaction type (debit, credit)"
+      - name: created_at
+        type: timestamp
+        nullable: false
+        description: ""
+
+  slo:
+    freshness: "daily"
+    availability: "99.5%"
+    update_time: "05:00 UTC"
+    completeness:
+      - transaction_id
+      - customer_id
+      - amount
+      - currency
+      - transaction_type
+      - created_at
+
+  classification: confidential
+  tags:
+    - transactions
+    - financial

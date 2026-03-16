@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fct_risk_scores
+    description: Risk scores computed per customer to assess creditworthiness and fraud exposure
+    columns:
+      - name: risk_score_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: score
+        tests:
+          - not_null
+      - name: risk_level
+        tests:
+          - accepted_values:
+              values: ['low', 'medium', 'high', 'critical']
+      - name: model_version
+        tests:
+          - not_null
+      - name: evaluated_at
+        tests:
+          - not_null

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: Immutable ledger of all financial transactions processed in the platform
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - not_null
+      - name: transaction_type
+        tests:
+          - accepted_values:
+              values: ['debit', 'credit']
+      - name: created_at
+        tests:
+          - not_null

@@ -1,0 +1,53 @@
+data_product:
+  name: customer-directory
+  domain: customers
+  owner: team-users
+  description: "Enriched customer directory with profiling data"
+
+  output_port:
+    table: dim_customers
+    schema:
+      - name: customer_id
+        type: uuid
+        nullable: false
+        description: "Unique customer identifier"
+      - name: full_name
+        type: string
+        nullable: false
+        description: "fullname of customer"
+      - name: email
+        type: string
+        nullable: false
+        description: "Address email"
+      - name: country
+        type: string
+        nullable: false
+        description: "Country customer"
+      - name: account_status
+        type: string
+        nullable: false
+        description: "status customer"
+      - name: created_at
+        type: timestamp
+        nullable: false
+        description: ""
+      - name: updated_at
+        type: timestamp
+        description: ""
+
+  slo:
+    freshness: "daily"
+    availability: "99.5%"
+    update_time: "05:00 UTC"
+    completeness:
+      - customer_id
+      - full_name
+      - email
+      - country
+      - account_status
+      - created_at
+
+  classification: confidential
+  tags:
+    - customers
+    - pii

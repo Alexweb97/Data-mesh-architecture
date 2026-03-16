@@ -1,0 +1,20 @@
+# ============================================================
+# DBT PROJECT TEMPLATE
+# Copy this file to: domains/<domain>/dbt_project/dbt_project.yml
+# Replace <domain_name> with your domain (e.g. customers, accounts)
+# ============================================================
+
+name: '<domain_name>'
+version: '1.0.0'
+config-version: 2
+
+profile: 'finmesh'
+
+model-paths: ["models"]
+
+models:
+  <domain_name>:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

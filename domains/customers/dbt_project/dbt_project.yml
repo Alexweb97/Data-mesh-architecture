@@ -1,0 +1,14 @@
+name: 'customers'
+version: '1.0.0'
+config-version: 2
+
+profile: 'finmesh'
+
+model-paths: ["models"]
+
+models:
+  customers:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

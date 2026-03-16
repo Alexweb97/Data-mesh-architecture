@@ -1,0 +1,51 @@
+data_product:
+  name: risk_directory
+  domain: risk
+  owner: team-risk
+  description: "Risk scores computed per customer to assess creditworthiness and fraud exposure"
+
+  output_port:
+    table: fct_risk_scores
+    schema:
+      - name: risk_score_id
+        type: uuid
+        nullable: false
+        description: "Unique risk score identifier"
+      - name: customer_id
+        type: uuid
+        nullable: false
+        description: "Foreign key to dim_customers"
+        references: customers.dim_customers.customer_id
+      - name: score
+        type: decimal
+        nullable: false
+        description: "Risk score from 0.00 (low risk) to 100.00 (high risk)"
+      - name: risk_level
+        type: string
+        nullable: false
+        description: "Risk category derived from score (low, medium, high, critical)"
+      - name: model_version
+        type: string
+        nullable: false
+        description: "Version of the scoring model used"
+      - name: evaluated_at
+        type: timestamp
+        nullable: false
+        description: "Timestamp when the risk score was computed"
+
+  slo:
+    freshness: "daily"
+    availability: "99.5%"
+    update_time: "05:00 UTC"
+    completeness:
+      - risk_score_id
+      - customer_id
+      - score
+      - risk_level
+      - model_version
+      - evaluated_at
+
+  classification: confidential
+  tags:
+    - risk
+    - financial

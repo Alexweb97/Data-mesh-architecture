@@ -1,0 +1,14 @@
+name: 'transactions'
+version: '1.0.0'
+config-version: 2
+
+profile: 'finmesh'
+
+model-paths: ["models"]
+
+models:
+  transactions:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,60 @@
+data_product:
+  name: accounts-directory
+  domain: accounts
+  owner: team-finance
+  description: "Financial accounts owned by customers, including balance and status"
+
+  output_port:
+    table: dim_accounts
+    schema:
+      - name: account_id
+        type: uuid
+        nullable: false
+        description: "Unique account identifier"
+      - name: customer_id
+        type: uuid
+        nullable: false
+        description: "Foreign key to dim_customers"
+        references: customers.dim_customers.customer_id
+      - name: account_type
+        type: string
+        nullable: false
+        description: "account status (checking, savings)"
+      - name: balance
+        type: decimal
+        nullable: false
+        description: "balance account"
+      - name: currency
+        type: string
+        nullable: false
+        description: "currency account"
+      - name: status
+        type: string
+        nullable: false
+        description: "status account (active, closed, frozen)"
+      - name: closed_at
+        type: timestamp
+        nullable: true
+        description: ""
+      - name: opened_at
+        type: timestamp
+        nullable: false
+        description: ""
+
+  slo:
+    freshness: "daily"
+    availability: "99.5%"
+    update_time: "05:00 UTC"
+    completeness:
+      - account_id
+      - customer_id
+      - account_type
+      - balance
+      - currency
+      - status
+      - opened_at
+
+  classification: confidential
+  tags:
+    - accounts
+    - financial

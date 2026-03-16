@@ -1,0 +1,35 @@
+data_product_registry:
+  description: "Centralized Data Product Catalog"
+
+  products:
+    - name: customer_directory
+      domain: customers
+      owner: team-users
+      output_table: dim_customers
+      classification: confidential
+      status: active
+      contract: domains/customers/data_product/contract.yml
+
+    - name: transaction_history
+      domain: transactions
+      owner: team-transaction
+      output_table: fct_transactions
+      classification: confidential
+      status: active
+      contract: domains/transactions/data_product/contract.yml
+
+    - name: accounts_directory
+      domain: accounts
+      owner: team-finance
+      output_table: dim_accounts
+      classification: confidential
+      status: active
+      contract: domains/accounts/data_product/contract.yml
+
+    - name: risk_directory
+      domain: risk
+      owner: team-risk
+      output_table: fct_risk_scores
+      classification: confidential
+      status: active
+      contract: domains/risk/data_product/contract.yml

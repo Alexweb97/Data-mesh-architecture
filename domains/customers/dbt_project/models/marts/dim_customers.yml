@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Enriched customer directory with profiling data
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        tests:
+          - not_null
+      - name: email
+        tests:
+          - not_null
+      - name: country
+        tests:
+          - not_null
+      - name: account_status
+        tests:
+          - accepted_values:
+              values: ['active', 'suspended']
+      - name: created_at
+        tests:
+          - not_null

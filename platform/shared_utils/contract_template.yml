@@ -1,0 +1,32 @@
+# ============================================================
+# DATA PRODUCT CONTRACT TEMPLATE
+# Copy this file to: domains/<domain>/data_product/contract.yml
+# Replace all <placeholder> values
+# ============================================================
+
+data_product:
+  name: <product-name>           # ex: customer-directory
+  domain: <domain>               # ex: customers
+  owner: <team-name>             # ex: team-customers
+  description: "<Description of what this Data Product represents>"
+
+  output_port:
+    table: <table_name>          # ex: dim_customers or fct_transactions
+    schema:
+      - name: <column_name>
+        type: <type>             # uuid | string | decimal | integer | timestamp | boolean
+        nullable: false
+        description: "<What this column represents>"
+      # Add more columns...
+
+  slo:
+    freshness: "daily"           # How often data is refreshed
+    availability: "99%"          # Uptime guarantee
+    completeness:
+      - <column_name>            # Columns that must never be null
+      # Add more columns...
+
+  classification: internal       # internal | confidential
+  tags:
+    - <domain>
+    # Add more tags...

@@ -1,0 +1,6 @@
+customer_id,full_name,email,country,account_status,created_at,updated_at
+c1a2b3c4-0001-0001-0001-000000000001,Alice Martin,alice.martin@email.com,FR,active,2022-01-15 09:00:00,2024-06-01 10:00:00
+c1a2b3c4-0002-0002-0002-000000000002,Bob Dupont,bob.dupont@email.com,FR,active,2021-03-22 14:30:00,2024-05-20 09:15:00
+c1a2b3c4-0003-0003-0003-000000000003,Clara Schmidt,clara.schmidt@email.com,DE,suspended,2020-11-10 08:00:00,2024-01-10 16:45:00
+c1a2b3c4-0004-0004-0004-000000000004,David Lee,david.lee@email.com,GB,active,2023-07-04 11:00:00,2024-07-04 11:00:00
+c1a2b3c4-0005-0005-0005-000000000005,Emma Rossi,emma.rossi@email.com,IT,active,2022-09-18 16:00:00,2024-08-15 14:30:00

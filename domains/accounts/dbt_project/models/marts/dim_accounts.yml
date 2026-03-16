@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_accounts
+    description: "Financial accounts owned by customers"
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: account_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['checking', 'savings']
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['active', 'closed', 'frozen']
+      - name: balance
+        tests:
+          - not_null
+      - name: opened_at
+        tests:
+          - not_null
+      
